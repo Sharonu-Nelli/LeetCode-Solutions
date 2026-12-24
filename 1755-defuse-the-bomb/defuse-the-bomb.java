@@ -1,22 +1,18 @@
 class Solution {
     public int[] decrypt(int[] code, int k) {
-        int n = code.length;
-        int[] result = new int[n];
-        if (k == 0) {
-            return result;
-        }
-        for (int i = 0; i < n; i++) {
-            int sum = 0;
-            for (int j = 1; j <= Math.abs(k); j++) {
-                if (k > 0) {
-                    sum += code[(i + j) % n];
-                } else {
-                    sum += code[(i - j + n) % n];
+        int N = code.length;
+        int[] res = new int[N];
+        for (int i = 0; i < N; i++) {
+            if (k > 0) {
+                for (int j = i + 1; j < i + 1 + k; j++) {
+                    res[i] += code[j % N];
+                }
+            } else if (k < 0) {
+                for (int j = i - 1; j > i - 1 - Math.abs(k); j--) {
+                    res[i] += code[((j % N) + N) % N];
                 }
             }
-            result[i] = sum;
         }
-        return result;
+        return res;
     }
-}  
-    
+}
